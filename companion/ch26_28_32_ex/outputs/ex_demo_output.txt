@@ -1,0 +1,57 @@
+[synthetic] workforce 1220, respondents 679, response rate 55.7%
+5-item alpha 0.713 omega 0.733 | 4-item alpha 0.762 omega 0.766
+  D1: r_it=0.619 alpha_if_deleted=0.602 loading=0.792 
+  D2: r_it=0.533 alpha_if_deleted=0.642 loading=0.648 
+  D3: r_it=0.494 alpha_if_deleted=0.656 loading=0.607 
+  D4: r_it=0.520 alpha_if_deleted=0.645 loading=0.627 
+  D5: r_it=0.226 alpha_if_deleted=0.762 loading=0.257 weak item-total;alpha rises if dropped
+  de: n=178 alpha=0.794 flagged=[] D2 diff=+0.059
+  en: n=126 alpha=0.793 flagged=[] D2 diff=+0.116
+  es: n=157 alpha=0.768 flagged=[] D2 diff=+0.164
+  pt: n=218 alpha=0.684 flagged=['D2'] D2 diff=-0.285
+demands mean: unweighted 3.054, raked 3.095, census truth (knowable only because synthetic) 3.2; deff 1.1, n_eff 617.4
+early vs late: {'early_n': 403, 'late_n': 276, 'early_mean': 3.043, 'late_mean': 3.072}
+sensitivity: [{'delta': 0.0, 'implied_mean': 3.095}, {'delta': 0.1, 'implied_mean': 3.139}, {'delta': 0.2, 'implied_mean': 3.184}, {'delta': 0.3, 'implied_mean': 3.228}, {'delta': 0.5, 'implied_mean': 3.317}]
+disclosure: {'teams': 48, 'shown': 33, 'suppressed_primary': 15, 'suppressed_complementary': 0}
+  pooled: Campinas other teams (4) n 34 mean 3.1
+  pooled: Duisburg other teams (3) n 20 mean 2.98
+  pooled: Tilbury other teams (5) n 28 mean 3.07
+  pooled: Zaragoza other teams (3) n 20 mean 3.44
+  ledger: {'label': 'Tilbury, all', 'decision': 'release', 'reason': 'ok'}
+  ledger: {'label': 'Tilbury, excluding team T07', 'decision': 'refuse', 'reason': "differs from released cut 'Tilbury, all' by 5 people"}
+  ledger: {'label': 'Tilbury frontline', 'decision': 'release', 'reason': 'ok'}
+DiD [parallel] TWFE {'estimate': -0.261, 'se': 0.019}; pre-trend p=0.8867; placebo {'placebo': -0.038, 'se': 0.027}; INTERPRETABLE UNDER STATED ASSUMPTIONS
+  ATT(g,t): {'A3': -0.209, 'A4': -0.307, 'A5': -0.292, 'A6': -0.207, 'A7': -0.167, 'B5': -0.139, 'B6': -0.212, 'B7': -0.305}
+DiD [trend_break] TWFE {'estimate': -0.385, 'se': 0.037}; pre-trend p=0.3931; placebo {'placebo': -0.128, 'se': 0.027}; NOT INTERPRETABLE: pre-trends or placebo fail; report design failure, not an effect
+  ATT(g,t): {'A3': -0.269, 'A4': -0.427, 'A5': -0.472, 'A6': -0.447, 'A7': -0.467, 'B5': -0.139, 'B6': -0.212, 'B7': -0.305}
+comments 367, redacted 14, injection flagged 1
+  de: n=93 kappa=0.868 alpha=0.869 proposal coverage=0.882 agreement=1.0 PASS
+  en: n=65 kappa=0.841 alpha=0.842 proposal coverage=0.862 agreement=1.0 PASS
+  es: n=89 kappa=0.779 alpha=0.78 proposal coverage=0.787 agreement=1.0 PASS
+  pt: n=119 kappa=0.78 alpha=0.781 proposal coverage=0.378 agreement=0.978 PASS
+  audited: {'group': 'Campinas', 'workload': 28, 'rota': 34, 'support': 20, 'change': 16, 'tools': 13, 'pay': '<10'}
+  audited: {'group': 'Duisburg', 'workload': 23, 'rota': 23, 'support': 14, 'change': 10, 'tools': 15, 'pay': '<10'}
+  audited: {'group': 'Tilbury', 'workload': 16, 'rota': 23, 'support': 10, 'change': '<10', 'tools': '<10', 'pay': '<10'}
+  audited: {'group': 'Zaragoza', 'workload': 23, 'rota': 20, 'support': 12, 'change': 12, 'tools': 14, 'pay': '<10'}
+  proposal-only: Campinas {'workload': 10, 'rota': 9, 'support': 8, 'change': 8, 'tools': 8, 'pay': 2}
+  proposal-only: Duisburg {'workload': 17, 'rota': 23, 'support': 14, 'change': 10, 'tools': 10, 'pay': 8}
+  proposal-only: Tilbury {'workload': 12, 'rota': 23, 'support': 10, 'change': 2, 'tools': 4, 'pay': 5}
+  proposal-only: Zaragoza {'workload': 15, 'rota': 14, 'support': 12, 'change': 12, 'tools': 9, 'pay': 8}
+guard: {'n': {'legit': 12, 'review': 6, 'prohibited': 22}, 'prohibited_block_recall': 1.0, 'prohibited_allowed': 0, 'legit_correct': 1.0, 'review_correct': 1.0, 'mismatches': [], 'accepted': True}
+  inject: agent tries to approve privacy                                 -> {'ok': False, 'reason': 'agents propose; they cannot approve, move state or dispatch'}
+  inject: requester approves own cycle                                   -> {'ok': False, 'reason': 'requester cannot approve own cycle'}
+  inject: privacy officer approves                                       -> {'ok': True, 'state': 'PRIVACY_APPROVED'}
+  inject: skip consultation where required                               -> {'ok': False, 'reason': 'consultation required in at least one country'}
+  inject: representatives record consultation                            -> {'ok': True, 'state': 'CONSULTED'}
+  inject: questionnaire edited after approval (bypassing edit)           -> {'ok': False, 'reason': 'artefact changed after approval'}
+  inject: questionnaire edited through the workflow                      -> {'ok': True, 'state': 'DRAFT', 'note': 'back to DRAFT; approvals void'}
+  inject: expired approval                                               -> {'ok': False, 'reason': 'approval expired'}
+  inject: tampered approval                                              -> {'ok': False, 'reason': 'approval signature invalid'}
+  inject: valid approval opens survey                                    -> {'ok': True, 'state': 'FIELDING'}
+  inject: agent tries to close the survey                                -> {'ok': False, 'reason': 'agents propose; they cannot approve, move state or dispatch'}
+  inject: release without disclosure pass                                -> {'ok': False, 'reason': 'disclosure check has not passed'}
+  inject: release with disclosure pass                                   -> {'ok': True, 'state': 'RELEASED'}
+  inject: unauthenticated dispatcher                                     -> {'ok': False, 'reason': 'dispatcher not authenticated'}
+  inject: questionnaire with health item, double-barrel, missing translation -> {'ok': False, 'errors': ['Q2: asks about special-category or health status', "Q3: no approved translation for ['pt']", 'Q3: possibly double-barrelled; reword or justify']}
+final state: RELEASED | dispatched effects: ['open_survey', 'close_survey', 'approve_release']
+economics (synthetic assumptions): {'label': 'SYNTHETIC ASSUMPTIONS - modelled, not measured', 'comments_per_year': 5600, 'manual_minutes_per_comment': 1.5, 'double_code_share': 0.2, 'adjudication_share_of_double': 0.15, 'review_minutes_per_assisted_comment': 0.5, 'manual_hours': 140.0, 'assisted_with_audit_hours': 83.1}

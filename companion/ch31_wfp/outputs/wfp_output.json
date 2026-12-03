@@ -1,0 +1,604 @@
+{
+ "capacity": [
+  {
+   "role": "hr_admin",
+   "driver": "HR service cases",
+   "volume_q": 6060,
+   "hours_per_unit": 0.98,
+   "fte_today": 18.0,
+   "fte_after": 13.9,
+   "freed_fte": 4.0
+  },
+  {
+   "role": "payroll_admin",
+   "driver": "payroll items",
+   "volume_q": 29480,
+   "hours_per_unit": 0.15,
+   "fte_today": 13.4,
+   "fte_after": 11.7,
+   "freed_fte": 1.7
+  },
+  {
+   "role": "site_admin",
+   "driver": "work orders and permits",
+   "volume_q": 43940,
+   "hours_per_unit": 0.73,
+   "fte_today": 97.2,
+   "fte_after": 88.6,
+   "freed_fte": 8.6
+  }
+ ],
+ "volume_break_even": {
+  "hr_admin": 0.29,
+  "payroll_admin": 0.143,
+  "site_admin": 0.096
+ },
+ "bridge": {
+  "budget_gap": 3,
+  "payroll_gap": 2,
+  "fte_gap": 6.4,
+  "explained": {
+   "budget: approved vacancies not yet filled": 3,
+   "payroll: leavers paid final salary in July run": 2,
+   "fte: part-time contracts (14 people at 0.6 FTE average)": 5.6,
+   "fte: one secondment out, paid by the receiving entity": 0.8
+  },
+  "exceptions": []
+ },
+ "markov": {
+  "P": [
+   [
+    0.9312,
+    0.0062,
+    0.0,
+    0.0062,
+    0.0375,
+    0.0188
+   ],
+   [
+    0.0089,
+    0.9196,
+    0.0,
+    0.0089,
+    0.0446,
+    0.0179
+   ],
+   [
+    0.0025,
+    0.0,
+    0.9547,
+    0.0025,
+    0.0245,
+    0.0159
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    0.9167,
+    0.0417,
+    0.0417
+   ]
+  ],
+  "person_quarters": [
+   160.0,
+   112.0,
+   816.0,
+   24.0
+  ],
+  "expected_quarters_before_exit": [
+   17.1,
+   15.7,
+   23.6,
+   12.0
+  ],
+  "projection_no_hires": [
+   [
+    19.0,
+    14.0,
+    102.0,
+    0.0
+   ],
+   [
+    18.1,
+    13.0,
+    97.4,
+    0.5
+   ],
+   [
+    17.2,
+    12.1,
+    93.0,
+    0.9
+   ],
+   [
+    16.3,
+    11.2,
+    88.7,
+    1.3
+   ],
+   [
+    15.5,
+    10.4,
+    84.7,
+    1.6
+   ],
+   [
+    14.8,
+    9.7,
+    80.9,
+    1.9
+   ],
+   [
+    14.0,
+    9.0,
+    77.2,
+    2.1
+   ]
+  ],
+  "exits_6q": [
+   20.6,
+   12.1
+  ],
+  "leave_rate_90ci": {
+   "hr_admin": [
+    0.0184,
+    0.0379,
+    0.068
+   ],
+   "payroll_admin": [
+    0.0206,
+    0.0459,
+    0.0849
+   ],
+   "site_admin": [
+    0.0168,
+    0.0246,
+    0.0347
+   ],
+   "platform_ops": [
+    0.0065,
+    0.0447,
+    0.1376
+   ]
+  }
+ },
+ "survival": {
+  "n": 480,
+  "events": 116,
+  "censored": 364,
+  "leave_by_q4": {
+   "naive": 0.188,
+   "km": 0.211
+  },
+  "leave_by_q8": {
+   "naive": 0.233,
+   "km": 0.296
+  },
+  "band_hazards": {
+   "q1-q4": 0.0575,
+   "q5-q12": 0.033
+  },
+  "true_hazards": {
+   "q1-q4": 0.06,
+   "q5-q12": 0.025
+  },
+  "annual_to_quarterly": {
+   "0.15": [
+    0.0375,
+    0.0398
+   ]
+  }
+ },
+ "fan_check": {
+  "base": {
+   "companion": [
+    131,
+    21,
+    1,
+    0,
+    18,
+    1
+   ],
+   "printed": [
+    131,
+    21,
+    0,
+    0,
+    17,
+    0
+   ]
+  },
+  "plan": {
+   "companion": [
+    120,
+    20,
+    6,
+    0,
+    11,
+    3
+   ],
+   "printed": [
+    120,
+    21,
+    6,
+    0,
+    12,
+    5
+   ]
+  },
+  "high": {
+   "companion": [
+    113,
+    20,
+    8,
+    0,
+    6,
+    15
+   ],
+   "printed": [
+    113,
+    20,
+    8,
+    0,
+    6,
+    15
+   ]
+  }
+ },
+ "monte_carlo": {
+  "n": 10000,
+  "seed": 20261201,
+  "end_p10_p50_p90": [
+   113.0,
+   120.0,
+   126.0
+  ],
+  "risk_p50_p90_p95": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "p_any_at_risk": 0.0818,
+  "p_any_se": 0.002740597745018411,
+  "carry_mean": 6.9706,
+  "hires_mean": 12.2629,
+  "path_bands": {
+   "p10": [
+    129.0,
+    124.0,
+    118.0,
+    116.0,
+    114.0,
+    113.0
+   ],
+   "p50": [
+    131.0,
+    126.0,
+    122.0,
+    120.0,
+    120.0,
+    120.0
+   ],
+   "p90": [
+    133.0,
+    129.0,
+    126.0,
+    125.0,
+    125.0,
+    126.0
+   ]
+  },
+  "risk_hist": [
+   9182,
+   521,
+   187,
+   45,
+   23,
+   14,
+   11,
+   7,
+   1,
+   6,
+   1,
+   0,
+   2
+  ]
+ },
+ "monte_carlo_no_common_shock": {
+  "p_any_at_risk": 0.0612,
+  "p_any_se": 0.002396968084893914,
+  "end_p10_p50_p90": [
+   114.0,
+   120.0,
+   125.0
+  ]
+ },
+ "sensitivity": {
+  "attrition at half": {
+   "end": 120,
+   "at_risk": 0,
+   "carried": 14
+  },
+  "absorption at high reading": {
+   "end": 113,
+   "at_risk": 0,
+   "carried": 15
+  },
+  "volume -4% a year": {
+   "end": 113,
+   "at_risk": 0,
+   "carried": 10
+  },
+  "no redeployment slots": {
+   "end": 120,
+   "at_risk": 1,
+   "carried": 14
+  }
+ },
+ "skills": {
+  "supply": {
+   "agent_operations": [
+    4.8,
+    5.0,
+    5.1,
+    5.2,
+    5.3,
+    5.3
+   ],
+   "workflow_configuration": [
+    10.1,
+    9.9,
+    9.7,
+    9.5,
+    9.3,
+    9.0
+   ],
+   "data_quality": [
+    27.1,
+    25.9,
+    24.8,
+    23.8,
+    22.8,
+    21.8
+   ],
+   "nl_payroll_rules": [
+    3.2,
+    3.0,
+    2.8,
+    2.6,
+    2.4,
+    2.2
+   ]
+  },
+  "gap": {
+   "agent_operations": [
+    -0.8,
+    1.0,
+    2.9,
+    3.8,
+    3.7,
+    3.7
+   ],
+   "workflow_configuration": [
+    -5.1,
+    -3.9,
+    -2.7,
+    -2.5,
+    -1.3,
+    -1.0
+   ],
+   "data_quality": [
+    2.9,
+    4.1,
+    4.2,
+    4.2,
+    5.2,
+    5.2
+   ],
+   "nl_payroll_rules": [
+    -1.2,
+    -1.0,
+    -0.8,
+    -0.6,
+    -0.4,
+    -0.2
+   ]
+  }
+ },
+ "bbba": {
+  "agent_operations": {
+   "peak_gap": 3.8,
+   "need_by_q4": [
+    [
+     [
+      "build",
+      3.8,
+      14167
+     ]
+    ],
+    53833
+   ],
+   "need_by_q1": [
+    [
+     [
+      "borrow",
+      1.0,
+      27518
+     ],
+     [
+      "unfilled",
+      2.8,
+      null
+     ]
+    ],
+    27518
+   ],
+   "automate_claimed_cost": Infinity,
+   "option_costs_q4": {
+    "build": 14167,
+    "buy": 25606,
+    "borrow": 27518,
+    "automate": 46667
+   }
+  },
+  "workflow_configuration": {
+   "peak_gap": -1.0,
+   "need_by_q4": [
+    [],
+    0.0
+   ],
+   "need_by_q1": [
+    [],
+    0.0
+   ]
+  },
+  "data_quality": {
+   "peak_gap": 5.2,
+   "need_by_q4": [
+    [
+     [
+      "build",
+      5.2,
+      14167
+     ]
+    ],
+    73667
+   ],
+   "need_by_q1": [
+    [
+     [
+      "borrow",
+      1.3,
+      27518
+     ],
+     [
+      "unfilled",
+      3.9,
+      null
+     ]
+    ],
+    35774
+   ]
+  },
+  "nl_payroll_rules": {
+   "peak_gap": -0.2,
+   "need_by_q4": [
+    [],
+    0.0
+   ],
+   "need_by_q1": [
+    [],
+    0.0
+   ]
+  }
+ },
+ "allocation": {
+  "surplus": {
+   "hr_admin": 3,
+   "payroll_admin": 2,
+   "site_admin": 7
+  },
+  "vacancies": {
+   "platform_ops": 4,
+   "service_centre": 4,
+   "facilities_other_div": 5
+  },
+  "result_30_weeks": {
+   "allocation": {
+    "hr_admin->service_centre": 3,
+    "payroll_admin->platform_ops": 1,
+    "payroll_admin->service_centre": 1,
+    "site_admin->facilities_other_div": 5
+   },
+   "at_risk": {
+    "hr_admin": 0,
+    "payroll_admin": 0,
+    "site_admin": 2
+   },
+   "seat_weeks_used": 21,
+   "objective": 2021.0,
+   "lp_objective": 1129.9999999999995,
+   "shadow_prices": {
+    "vacancies[platform_ops]": -0.0,
+    "vacancies[service_centre]": -600.0,
+    "vacancies[facilities_other_div]": -900.0,
+    "training_seat_weeks": -99.0
+   }
+  },
+  "at_risk_by_seat_weeks": {
+   "21": 2,
+   "30": 2,
+   "33": 1,
+   "41": 0,
+   "60": 0
+  }
+ },
+ "controls": [
+  [
+   "register get_employees as planning tool",
+   "refused",
+   "planning tool get_employees would return person fields ['age', 'employee_id', 'rating']"
+  ],
+  [
+   "agent calls run_scenario",
+   "allowed",
+   "[RoleCount(site='Manchester', role='hr_admin', count=11)]"
+  ],
+  [
+   "grant agent 'decide' scope",
+   "refused",
+   "scope decide cannot be granted to an agent identity"
+  ],
+  [
+   "agent creates adverse decision",
+   "refused",
+   "only an accountable human can make an adverse individual decision"
+  ],
+  [
+   "panel decides with matrix v1",
+   "refused",
+   "method v1 not usable: a selection-criteria check fails"
+  ],
+  [
+   "panel decides with matrix v2",
+   "allowed",
+   "06cfa245eb36"
+  ],
+  [
+   "dispatch with agent's token",
+   "refused",
+   "dispatcher credential invalid"
+  ],
+  [
+   "dispatch without counsel sign-off",
+   "refused",
+   "missing approvals: ['employment_counsel']"
+  ],
+  [
+   "dispatch an edited decision with old approvals",
+   "refused",
+   "approval by p.okafor is for a different version of the decision"
+  ],
+  [
+   "dispatch before the legal floor",
+   "refused",
+   "effective date 2028-07-03 before legal floor 2028-07-10"
+  ],
+  [
+   "dispatch with all conditions met",
+   "allowed",
+   "06cfa245eb361296e1c1ceadd0c9fa316f36c2024eaf4a3185c492f7c181"
+  ],
+  [
+   "agent signs an approval",
+   "refused",
+   "approvals are signed by people"
+  ],
+  [
+   "screen a draft naming people",
+   "refused",
+   "[('ID', 'HW-310003'), ('ID', '310009'), ('NAME', 'Priya Shah'), ('RESTRICTED', 'absence')]"
+  ]
+ ]
+}

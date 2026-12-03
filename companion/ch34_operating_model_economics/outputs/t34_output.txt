@@ -1,0 +1,37 @@
+== HR function cost, April 2028 design (synthetic, USD a year)
+   HR staff (340)                            $36,008,560
+   capability centre HR operations (260)      $9,024,600
+   outsourced tier 1 (370 seats)             $11,028,960
+   tier-0 agent conversations                   $319,200
+   platform share                               $900,000
+   agent oversight                              $245,232
+   total                                     $57,526,552
+   cost per employee $1,514; HR per 100 employees: employed 0.89, with capability centre 1.58, with outsourced seats 2.55
+   fixed oversight and platform layer per employee: 410: $2,773; 1,250: $909; 9,200: $124; 38,000: $30
+== pooling at one hour when all six regions are open (generalist hand-offs, 18 min, 80% in 20 min)
+   offered load 9.00 erlangs; separate queues 16 advisers, one pool 11; pooled beta 0.67, P(wait) 0.430, Halfin-Whitt limit 0.390
+== human route by design, hour by hour in UTC (containment 40% assumed; vendor's 60% is Claimed)
+   centralised  advisers  43.0 FTE  human route  $1,614,058  oversight   253 h/month  owners  6  breaks  0
+                fix reaches all regions 5.0 days; drift 0 region-days; local-law misses 2.44 a year
+   federated    advisers  43.6 FTE  human route  $4,355,357  oversight   916 h/month  owners 22  breaks 16
+                fix reaches all regions 14.9 days; drift 506 region-days; local-law misses 0.61 a year
+   hybrid       advisers  46.7 FTE  human route  $3,014,358  oversight   352 h/month  owners  6  breaks  1
+                fix reaches all regions 7.9 days; drift 0 region-days; local-law misses 0.76 a year
+   as-is (regional human route, central ownership): $4,592,165 a year
+== transition, 36 months at 8% (modelled savings; none measured)
+   centralised  run saving   $2,741,299  one-off  $1,600,344  starts month 7  NPV   $4,160,966  break-even containment positive throughout 0-95%
+   federated    run saving  $-1,145,112  one-off    $200,000  starts month 0  NPV  $-3,257,767  break-even containment negative throughout 0-95%
+   hybrid       run saving   $1,242,719  one-off  $1,423,966  starts month 6  NPV   $1,286,834  break-even containment first negative at 62.5%
+   hybrid NPV sign changes at containment: 62.5%, 67.5%, 68.5%
+   hybrid NPV, each input -25% / +25%: regional adviser cost -1,141k/+1,141k; specialist handling time +203k/-939k; generalist handling time -805k/+498k; Hyderabad cost +624k/-624k
+== weighted comparison (weights: cost .30, misses .25, days .15, breaks .20, drift .10)
+   scores: centralised 0.867, federated 0.442, hybrid 0.717
+   400 draws, weighted sum only: centralised 93.5%, federated 0.0%, hybrid 6.5%
+   eligible (misses <= 1 a year): centralised 0.0%, federated 98.0%, hybrid 84.5%
+   400 draws, screened first:     centralised 0.0%, federated 15.5%, hybrid 84.5%
+   centralised is eligible only if its miss rate per affected change is at most 3.3% (assumed 8%)
+== NIST AI RMF 1.0 crosswalk (book's mapping; not a conformity assessment)
+   mapped   12: GOVERN 1.6, GOVERN 2.1, GOVERN 2.2, GOVERN 2.3, GOVERN 3.2, GOVERN 4.3, GOVERN 5.1, GOVERN 6.1, MAP 3.5, MEASURE 1.3, MANAGE 2.4, MANAGE 3.1
+   partial   4: GOVERN 6.2, MEASURE 3.3, MANAGE 4.1, MANAGE 4.3
+   gap       1: GOVERN 1.7
+   controls 21; crosswalk problems 0

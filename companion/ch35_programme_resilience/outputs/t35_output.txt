@@ -1,0 +1,66 @@
+== release pipeline (ka.manager, synthetic)
+   manifest digest 4a97e9d85dd7; isolation problems 0
+   release 2028.03: 4 problems
+      PR-1 prod: artefact differs from the manifest (rebuilt, not promoted)
+      PR-3 prod: approver 'hyd-release-lead' is not the named product owner
+      PR-4 prod: the submitter approved their own release
+      PR-5 prod: not dispatched by a separately authenticated dispatcher
+   release 2028.04: 0 problems
+   drift: flags.band_tool_enabled.DE manifest False running True
+== canary: SPRT p0 1% p1 4% alpha 0.05 beta 0.1; bounds -2.251 / 2.890
+   per graded reply: defect +1.386, clean -0.0308
+   Wald expected gradings: 120 if good, 92 if bad; fixed test needs 198 (fail if more than 4 defects)
+   simulated true rate 1%: stopped 3.1%, mean gradings 128
+   simulated true rate 2%: stopped 31.6%, mean gradings 182
+   simulated true rate 4%: stopped 90.0%, mean gradings 110
+   simulated true rate 6%: stopped 98.7%, mean gradings 62
+   stage 5%: a bad release is caught in 2.7 days after 123 replies, about 5 defective
+   stage 25%: a bad release is caught in 2.7 days after 617 replies, about 25 defective
+== recovery targets from harm clocks (assumptions)
+   S1 Northgate platform and scheduler   MTD  72 h  manual 24 h  RTO  48 h  RPO 24 h  export every 24 h  ok
+   S2 hire path configuration            MTD  72 h  manual 16 h  RTO  56 h  RPO 24 h  export every 24 h  ok
+   S3 HW4 decision-export adapter        MTD  48 h  manual  8 h  RTO  40 h  RPO  4 h  export every  1 h  ok
+   S4 AskHartwell controlled actions     MTD   8 h  manual  1 h  RTO   7 h  RPO  4 h  export every 24 h  RPO NOT MET
+   S5 knowledge assistant (ka.manager)   MTD  24 h  manual  1 h  RTO  23 h  RPO 24 h  export every 24 h  ok
+   S6 payroll readback                   MTD  24 h  manual 10 h  RTO  14 h  RPO  6 h  export every  6 h  ok
+   S4 automated path 0.9900 (7.3 h a month down); with manual route 0.99970 (13 min a month)
+   endpoint outages 6 a year, median 45 min: longest in a year median 3.2 h, 90th 9.3 h
+   years with an outage beyond S4's 7 h RTO 16.9%; beyond 1 h 91.5%
+   if AskHartwell stops at 15:00 UTC: arrivals 32.4 -> 53.9 an hour, advisers 11 -> 14 (+3); reserve 6
+   without the reserve, a 3.2 h stop leaves 5.0 adviser-hours of enquiries waiting; the reserve clears them in 50 min
+   S1 contingency test 2028-05-23: SC-1 pass, SC-2 pass, SC-3 pass, SC-4 pass, SC-5 pass, SC-6 pass
+== decommissioning: legacy ATS knock-out rules (retired 1 October 2027)
+   open checks: DC-4, DC-6, DC-9; keep the trail until 2030-09-30 (policy period after the last decision)
+== appeals as evaluation metrics: hire-path reconsideration requests, Q1 2028
+   US:  5200 decisions, 104 requests (2.0%), 9 upheld (9%, 95% 5%-16%); 1.7 per 1,000 decisions
+   UK:  1450 decisions,  41 requests (2.8%), 3 upheld (7%, 95% 3%-19%); 2.1 per 1,000 decisions
+   NL:   180 decisions,   9 requests (5.0%), 3 upheld (33%, 95% 12%-65%); 16.7 per 1,000 decisions
+   CA:   760 decisions,  15 requests (2.0%), 1 upheld (7%, 95% 1%-30%); 1.3 per 1,000 decisions
+   audit 6 errors in 200: error rate 3.0% (1.4%-6.4%); about 228 errors, 16 upheld appeals
+   share of errors that became upheld appeals 7% (range 3%-15%)
+   AP-1 NL: upheld share lower bound 12.1% above 10%; AP-2 NL: upheld per decision above every other region's range
+== monitoring plan gaps (MANAGE 4.1 elements)
+   S1: retire_trigger; S2: complete; S3: user_input, appeal_override; S4: retire_trigger; S5: appeal_override, retire_trigger; S6: user_input
+   employee notice, first draft: 12 problems: NT-1 missing section: which of your information; NT-1 missing section: when; NT-1 missing section: what it means for you; NT-1 missing section: what you can do; NT-1 missing section: how to complain; NT-2 unfilled placeholder; NT-3 fact not stated as recorded: people; NT-3 fact not stated as recorded: contact; NT-4 a sentence of 36 words; keep each under 30; NT-5 jargon: model; NT-5 jargon: LLM; NT-5 jargon: inference
+   employee notice, as sent: 0 problems; due by 2027-09-10 under Hartwell's own five-day standard
+== DR-34-02 pilot design (UK and the Netherlands; assumptions)
+   containment +/-3 points: 1035 contacts; Netherlands alone +/-5 points: 369; handling time +/-10%: 246 timed cases per type
+   weekly contacts UK 568, Netherlands 72: Netherlands needs 5.1 weeks for its own estimate
+   live affected (change, region) pairs a year in two regions: 16.8; zero misses in a year bounds the rate at 16.2%
+   centralised threshold 3.27%: zero misses needed in 90 pairs
+   101 replayed pairs: chance to show <= 3.27% if true rate 0%/1%/2%: 100%/36%/13%
+   chance to rule out 8% if true rate 2%/3%: 86%/64%
+   dry run (simulated, not a result): containment 45.9% (42.9%-48.9%), 1 misses in 101 -> start the hybrid move; centralised stays screened out (upper 4.6%)
+== assurance: residual risk, sampling, crosswalk
+   RR-1 inherent 15 residual  5 KRI within
+   RR-2 inherent  9 residual  9 KRI BREACHED  -> forum acts
+   RR-3 inherent 16 residual 16 KRI BREACHED  -> forum acts
+   RR-4 inherent  9 residual  9 KRI BREACHED  -> forum acts
+   RR-5 inherent  8 residual  4 KRI within
+   RR-6 inherent  8 residual  8 KRI BREACHED  -> forum acts
+   attribute sample, 5% tolerable, 95%: 59 with no deviation allowed, 93 with one
+   one deviation in 93: upper 4.999% -> rely
+   mapped   18: GOVERN 1.6, GOVERN 1.7, GOVERN 2.1, GOVERN 2.2, GOVERN 2.3, GOVERN 3.2, GOVERN 4.3, GOVERN 5.1, GOVERN 6.1, GOVERN 6.2, MAP 3.5, MEASURE 1.3, MEASURE 3.3, MANAGE 2.4, MANAGE 3.1, MANAGE 4.1, GOVERN 1.5, MANAGE 2.3
+   partial   2: MANAGE 4.3, MEASURE 2.7
+   gap       0: 
+   controls 31 (10 added); crosswalk problems 0

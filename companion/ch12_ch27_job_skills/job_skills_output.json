@@ -1,0 +1,237 @@
+{
+ "d08": {
+  "new_totals": {
+   "Payroll Specialist": 412,
+   "Logistics Coordinator": 409,
+   "Customer Escalations Analyst": 405
+  },
+  "rows": [
+   {
+    "job": "Payroll Specialist",
+    "old": 404,
+    "new": 412,
+    "old_grade": 8,
+    "new_grade": 8,
+    "moved": false,
+    "female_share": null
+   },
+   {
+    "job": "Logistics Coordinator",
+    "old": 401,
+    "new": 409,
+    "old_grade": 8,
+    "new_grade": 8,
+    "moved": false,
+    "female_share": null
+   },
+   {
+    "job": "Customer Escalations Analyst",
+    "old": 361,
+    "new": 405,
+    "old_grade": 7,
+    "new_grade": 8,
+    "moved": true,
+    "female_share": 0.6666666666666666
+   }
+  ],
+  "pairs": [
+   [
+    "Customer Escalations Analyst",
+    "Payroll Specialist",
+    true,
+    false
+   ],
+   [
+    "Customer Escalations Analyst",
+    "Logistics Coordinator",
+    true,
+    false
+   ],
+   [
+    "Payroll Specialist",
+    "Logistics Coordinator",
+    true,
+    true
+   ]
+  ]
+ },
+ "panel": {
+  "degrees": {
+   "skills": 3,
+   "effort": 2,
+   "responsibility": 2,
+   "working_conditions": 2
+  },
+  "disputes": [
+   "working_conditions"
+  ],
+  "points": {
+   "skills": 175,
+   "effort": 67,
+   "responsibility": 100,
+   "working_conditions": 50
+  },
+  "total": 392,
+  "grade": 7
+ },
+ "validate": [
+  "KR-105: level P2 not on track M",
+  "KR-105: grade 8 outside P2 range 6-7",
+  "KR-105: no approved job description version",
+  "KR-104: same title as KR-101 in Finance Operations at a different level"
+ ],
+ "match": {
+  "KR-103 v3": {
+   "norm": [
+    "P4"
+   ],
+   "top3": [
+    [
+     "BM-CSE-03",
+     0.629
+    ],
+    [
+     "BM-PAY-03",
+     0.0
+    ],
+    [
+     "BM-LOG-03",
+     0.0
+    ]
+   ],
+   "route": "PROPOSE_TO_ANALYST"
+  },
+  "KR-101 v4": {
+   "norm": [],
+   "top3": [
+    [
+     "BM-PAY-03",
+     0.58
+    ],
+    [
+     "BM-LOG-03",
+     0.0
+    ],
+    [
+     "BM-CSE-03",
+     0.0
+    ]
+   ],
+   "route": "PROPOSE_TO_ANALYST"
+  },
+  "KR-199 v1": {
+   "norm": [],
+   "top3": [
+    [
+     "BM-CSE-03",
+     0.057
+    ],
+    [
+     "BM-PAY-03",
+     0.048
+    ],
+    [
+     "BM-LOG-03",
+     0.0
+    ]
+   ],
+   "route": "ANALYST_QUEUE"
+  }
+ },
+ "crosswalk": {
+  "software developer": [
+   "NCO eight-digit code not verified"
+  ],
+  "payroll clerk": [
+   "NCO eight-digit code not verified"
+  ],
+  "compensation and benefits specialist": [
+   "NCO eight-digit code not verified",
+   "mapping quality below exact: close: nearest ESCO occupation returned for 'remuneration manager' was 'human resources officer'; analyst to confirm"
+  ]
+ },
+ "levels": {
+  "payroll.gross_to_net": {
+   "level": 3,
+   "label": "practitioner",
+   "provenance": [
+    "manager_confirmed",
+    "review-2026-H2",
+    "2026-12-10"
+   ],
+   "review": []
+  },
+  "payroll.pl_zus": {
+   "level": null,
+   "label": "not recorded",
+   "provenance": [],
+   "review": [
+    "profile-2024"
+   ]
+  },
+  "data.sql": {
+   "level": 2,
+   "label": "working",
+   "provenance": [
+    "assessment",
+    "assess-0412",
+    "2027-03-03"
+   ],
+   "review": []
+  },
+  "cert.cpp": {
+   "level": null,
+   "label": "not recorded",
+   "provenance": [],
+   "review": [
+    "CERT-88213"
+   ]
+  }
+ },
+ "infer": [
+  "proposed LMS-SQL-ADV-2027-10; PRJ-PAYAUDIT-7",
+  "REFUSED: source(s) not allowed for inference: ['chat_content']"
+ ],
+ "after_correct": {
+  "level": 2,
+  "label": "working",
+  "provenance": [
+   "assessment",
+   "assess-0412",
+   "2027-03-03"
+  ],
+  "review": []
+ },
+ "after_decline": "SUPPRESSED: employee declined this suggestion",
+ "dispute": {
+  "skill": "payroll.gross_to_net",
+  "ref": "review-2026-H2",
+  "status": "UNDER_REVIEW",
+  "reviewer": "skills owner (not the recording manager)"
+ },
+ "gaps": [
+  {
+   "skill": "payroll.pl_zus",
+   "need": 3,
+   "have": null,
+   "review": [
+    "profile-2024"
+   ]
+  },
+  {
+   "skill": "data.sql",
+   "need": 3,
+   "have": 2,
+   "review": []
+  },
+  {
+   "skill": "cert.cpp",
+   "need": 3,
+   "have": null,
+   "review": [
+    "CERT-88213"
+   ]
+  }
+ ],
+ "log_len": 10
+}

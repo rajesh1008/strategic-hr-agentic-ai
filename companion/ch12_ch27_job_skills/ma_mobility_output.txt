@@ -1,0 +1,22 @@
+BF-01 Shipment Coordinator         n=18 PROPOSED      -> KR-210 Logistics Coordinator P3 top=('BM-LOG-03', 0.714) 
+BF-02 Senior Shipment Coordinator  n= 6 ANALYST_QUEUE -> None None top=('BM-LOG-03', 0.774) title cue ['P4'] conflicts with level P3
+BF-03 Payroll Administrator        n= 3 PROPOSED      -> KR-104 Payroll Specialist P4 top=('BM-PAY-03', 0.898) 
+BF-04 Customer Care Lead           n= 2 ANALYST_QUEUE -> None None top=('BM-CSE-03', 0.266) no clear benchmark match
+BF-05 Customs Specialist           n= 4 ANALYST_QUEUE -> None None top=('BM-PAY-03', 0.0) no clear benchmark match
+BF-06 Ops Analyst                  n= 2 ANALYST_QUEUE -> None None top=('BM-CSE-03', 0.057) no clear benchmark match; acquired level B5 has no agreed translation
+conflicts: []
+pay flags: [{'acquired': 'BF-03', 'level': 'P4', 'above_max': 1, 'below_min': 0}]
+after analyst resolves BF-02: conflicts=[{'target': ('KR-210 Logistics Coordinator', 'P3'), 'acquired': ['BF-01', 'BF-02'], 'grades': ['G7', 'G8']}] pay flags=[{'acquired': 'BF-02', 'level': 'P3', 'above_max': 2, 'below_min': 0}, {'acquired': 'BF-03', 'level': 'P4', 'above_max': 1, 'below_min': 0}]
+skill: Gross-to-net payroll             -> pay.gross_to_net [MAPPED, ESCO URI]
+skill: carrier scheduling               -> log.carrier_scheduling [PROPOSED, label]
+skill: Tariff classification            -> None [QUEUE, no match]
+skill: Dangerous goods (ADR) awareness  -> None [QUEUE, no match]
+E5: ready now                              gaps=[] refresh=[]
+E1: ready with development (6-12 months)   gaps=[('lead.people', 2, 3)] refresh=[]
+E2: longer-term development                gaps=[('hs.iosh', None, 3)] refresh=['iosh-2024']
+E4: longer-term development                gaps=[('wms.config', None, 3), ('plan.inventory', 2, 3), ('lead.people', 1, 3), ('data.sql', None, 2), ('hs.iosh', None, 3)] refresh=['rev-2024']
+slate: {'slate': {'ready now': ['E5'], 'ready with development (6-12 months)': ['E1'], 'longer-term development': ['E2', 'E4']}, 'interim_cover_required': False, 'decided_by': 'talent panel (named members), with reasons recorded'}
+E4 own view: [{'role': 'Inventory Planner', 'readiness': 'longer-term development', 'to_close': [('wms.config', None, 2)]}]
+NCO payroll clerk: ['4313.0101'] checks=[]
+NCO software developer: ['2512.0201', '2512.0204', '2512.0301'] checks=['more than one candidate: analyst must choose']
+NCO compensation and benefits specialist: ['2423.9900'] checks=["residual 'other' code: record why no specific occupation fits"]

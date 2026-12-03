@@ -1,0 +1,57 @@
+..........................F..............                                [100%]
+=================================== FAILURES ===================================
+________________________________ test_collision ________________________________
+
+lab = (<capstone.ReadService object at 0x7f141c715550>, <fence.Fence object at 0x7f141c716c10>, <cryptography.hazmat.bindings._rust.openssl.ed25519.Ed25519PrivateKey object at 0x7f141c7ab4d0>)
+
+    def test_collision(lab):
+        s,f,k=lab;f.prepare('x','annual leave')
+>       with pytest.raises(Block):f.prepare('x','sick leave')
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test_fence.py:23: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+fence.py:67: in prepare
+    answer=self.service.read(rid+':prepare',q,subject,tool,now)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../ch35_flagship6/capstone.py:39: in read
+    return self.boundary.release(rid,g,sig,q,query,now,hr.D)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <signed_policy.Boundary object at 0x7f141c716f20>, id = 'x:prepare'
+g = Grant(issuer='lab-sts', audience='hr-policy', actor='hr-reader', subject='E1', tenant='A', purpose='employee-self-service', scope='policy:read', epoch=3, expires=1100)
+signature = b"\xe4\xce}\xce\xf6\x81\xe62[\xc2\x13\xc1\xee8kc\xc3\xf5uj$#&0\xb1XX\xb7\xb0)\xa5 U\xa73\xf4n'\xe0~\\:\x16W\xfc)\x8e\x0f\xbeP\xf6\x1c4x,\x03\xe7\xe8MA:lL\x0c"
+request = Request(employee='E1', tool='policy.lookup', version=1, purpose='employee-self-service', event=datetime.date(2026, 12, 2), knowledge=datetime.date(2026, 12, 2))
+query = 'sick leave', now = 1000, today = datetime.date(2026, 12, 2)
+fail = False
+
+    def release(self,id,g,signature,request,query,now,today,fail=False):
+        with self.tx():
+            stored=self.db.execute('SELECT generation,digest,body,author,reviewer FROM snapshot').fetchone()
+            if not stored:raise Block('no manifest')
+            generation,digest,body,a,r=stored;m=json.loads(body)
+            if m['generation']!=generation or hashobj(m)!=digest:raise Block('snapshot mismatch')
+            rows=self._check(m,{'author':a,'reviewer':r},now)
+            directory=self.db.execute('SELECT body FROM directory WHERE tenant=? AND subject=?',(g.tenant,g.subject)).fetchone()
+            if not directory:raise Block('no directory')
+            data=json.loads(directory[0]);d=cg.Directory(**data['directory']);e=cg.Employee(**data['employee'])
+            # Reuse R47 for exact identity, purpose, temporal scope and precedence.
+            topic=hr.route(query)
+            ps=[cg.Policy(p.key,p.jurisdiction,p.group,p.effective,p.until,p.recorded,p.priority,p.text,p.reviewed) for p in rows if p.tenant==e.tenant and p.topic==topic]
+            ctx,proof=cg.admit(g,signature,self.issuer,d,e,request,ps,now,today)
+            scope=hr.Scope(e.tenant,e.jurisdiction,e.policy_group,request.purpose,request.event,request.knowledge)
+            p,_=hr.search(rows,scope,query,today)
+            if p.key!=ctx['policy'] or p.text!=ctx['excerpt']:raise Block('admission disagreement')
+            answer=hr.verify_claim(hr.claim(p),p)
+            intent=hashobj({'grant':asdict(g),'request':{**asdict(request),'event':str(request.event),'knowledge':str(request.knowledge)},'query':query})
+            receipt=(intent,digest,hashobj(answer),proof)
+            previous=self.db.execute('SELECT intent,snapshot,answer_hash,proof FROM receipts WHERE id=?',(id,)).fetchone()
+>           if previous and previous!=receipt:raise Block('receipt collision or evidence changed')
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           signed_policy.Block: receipt collision or evidence changed
+
+../ch17_signed_provenance/signed_policy.py:116: Block
+=========================== short test summary info ============================
+FAILED test_fence.py::test_collision - signed_policy.Block: receipt collision or evidence changed
+1 failed, 40 passed in 1.93s

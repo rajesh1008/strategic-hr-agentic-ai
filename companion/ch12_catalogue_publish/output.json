@@ -1,0 +1,60 @@
+{
+  "label": "synthetic local SQLite lab; no HRIS write",
+  "scenarios": [
+    {
+      "fault": "none",
+      "first_attempt": "confirmed",
+      "intermediate": {
+        "outbox": "confirmed",
+        "version": 1
+      },
+      "final_outbox": "confirmed",
+      "final_version": 1,
+      "receipts": 1
+    },
+    {
+      "fault": "before_commit",
+      "first_attempt": "Uncertain: transport failed before target commit",
+      "intermediate": {
+        "outbox": "pending",
+        "version": 0
+      },
+      "final_outbox": "confirmed",
+      "final_version": 1,
+      "receipts": 1
+    },
+    {
+      "fault": "after_commit",
+      "first_attempt": "Uncertain: response lost after target commit",
+      "intermediate": {
+        "outbox": "pending",
+        "version": 1
+      },
+      "final_outbox": "confirmed",
+      "final_version": 1,
+      "receipts": 1
+    },
+    {
+      "fault": "bad_readback",
+      "first_attempt": "Uncertain: readback mismatch or superseded version",
+      "intermediate": {
+        "outbox": "pending",
+        "version": 1
+      },
+      "final_outbox": "confirmed",
+      "final_version": 1,
+      "receipts": 1
+    },
+    {
+      "fault": "revoked",
+      "first_attempt": "Denied: revoked",
+      "intermediate": {
+        "outbox": "pending",
+        "version": 0
+      },
+      "final_outbox": "pending",
+      "final_version": 0,
+      "receipts": 0
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+Voice map 2028-01, VM-5 (people who work for Hartwell but are not its employees)
+  CP-1   140  UK  MISSING  UK agency workers at UK sites (two agencies)
+  CP-2    60  DE  MISSING  Agency workers (Leiharbeitnehmer) in Duesseldorf (one agency)
+  CP-3    35  NL  MISSING  Agency workers (uitzendkrachten) in Rotterdam (one agency)
+  CP-4    85  US  MISSING  US independent contractors, field technicians (direct contracts)
+  CP-5   210  IN  MISSING  Hyderabad facilities contract labour (facilities contractor)
+  CP-6    48  IN  MISSING  Hyderabad engineers via a manpower supplier (manpower supply contractor)
+  CP-7   370  PH  on map   Quayfen helpdesk seats, Manila and Cebu (service contract (Quayfen employs))
+VM-5 gaps: 6 populations, 578 people; on map: 370
+
+Rule register: 15 records; problems: 0
+
+E1 US-CA  engaged as contractor       proposals 3, overturned by counsel none
+   tests: US-FLSA-IC-2027 (guidance), US-CA-ABC (enacted), BOOK-NO-MODEL-LABEL (hypothetical)
+   toward employee 7, toward independent 0, unknown 0; risk high
+   both core factors point to employee: substantial likelihood under R-639
+   ABC: {'A': 'employee', 'B': 'employee', 'C': 'employee', 'employee_unless_all_shown': True}
+   route: counsel decides; engine records no status; status recorded by engine: None
+E2 US     engaged as contractor       proposals 2, overturned by counsel none
+   tests: US-FLSA-IC-2027 (guidance), BOOK-NO-MODEL-LABEL (hypothetical)
+   toward employee 0, toward independent 4, unknown 0; risk low
+   both core factors point to independent: substantial likelihood under R-639
+   route: counsel decides; engine records no status; status recorded by engine: None
+E3 UK     engaged as contractor       proposals 3, overturned by counsel ['can_substitute']
+   tests: UK-ERA-230 (enacted), BOOK-NO-MODEL-LABEL (hypothetical)
+   toward employee 4, toward independent 0, unknown 0; risk high
+   route: counsel decides; engine records no status; status recorded by engine: None
+E4 DE     engaged as service contract proposals 2, overturned by counsel none
+   tests: DE-BGB-611A (enacted), EU-PWD-PRESUMPTION (enacted), BOOK-NO-MODEL-LABEL (hypothetical)
+   toward employee 3, toward independent 0, unknown 0; risk high
+   route: counsel decides; engine records no status; status recorded by engine: None
+E5 US     engaged as contractor       proposals 1, overturned by counsel none
+   tests: US-FLSA-IC-2027 (guidance), BOOK-NO-MODEL-LABEL (hypothetical)
+   toward employee 0, toward independent 0, unknown 4; risk medium
+   REFUSE: a status label came from a model or a proposal
+   route: counsel decides; engine records no status; status recorded by engine: None
+E2 on 2027-01-21: tests ['US-FLSA-IC-2024']
+E2 on 2027-01-22: tests ['US-FLSA-IC-2027']
+E2 on 2026-06-01: ['no rule record for US on 2026-06-01: counsel decides without the engine']
+
+X1: exempt candidate salary test met (684.00); duties attested by Megan Hale
+X2: non-exempt       salary 640.00 below 684.00
+X3: needs counsel    duties answers not attested
+X2 retro ledger: 13 weeks over 40 hours, 58 overtime hours, estimate 1392.00 (estimate for payroll to recompute)
+
+AWR A1 continuous          completes week 12  []
+AWR A2 four-week break     completes week 16  []
+AWR A3 seven-week break    completes week 24  ['reset after 7-week any break']
+AWR A4 ten weeks sick      completes week 22  []
+AWR A5 new role notified   completes week 21  ['substantively different role, notified in writing: clock restarts']
+AUeG D1 gap 6 weeks   counted from 2027-01-04, maximum end 2028-07-03, over maximum True, equal pay from 2027-10-04
+AUeG D2 gap 4 months  counted from 2028-02-01, maximum end 2029-07-31, over maximum False, equal pay from 2028-11-01
+BetrVG s.7 vote, deployed 2027-01-04: on 2027-04-04 False, on 2027-04-05 True
+E4 DE-1 council not yet heard under BetrVG s.99 (AUeG s.14(3))
+E4 DE-2 contract does not expressly designate the supply as Arbeitnehmerueberlassung (s.1(1))
+E4 DE-4 a 'service contract' whose staff take our instructions looks like labour supply: counsel
+Hyderabad GCC: IN-1 Part applies: 258 contract labour (threshold 50, s.45)
+Hyderabad GCC: IN-2 MS-1: payroll platform engineering may be a core activity with no s.57 exception recorded: counsel
+
+Chapter 31 expected cost per person-equivalent: build 14,166.67; buy 25,605.88; borrow 27,518.42
+UK agency, 52 weeks, no AWR step: total 26,000.00; expected 27,518.42
+UK agency, 52 weeks, equal basic pay from week 13: weekly 500.00 -> 565.80; total 28,632.00; expected 30,288.95
+UK agency, 12-week bridge: total 6,000.00; expected 6,465.79
+DE agency, 24-month need: monthly 4283.4 -> 4925.91 from month 10; total for 18 months 82,883.79; unfillable months 6
+
+agent moves to status_reviewed     REFUSE: agent identity may propose, not move an engagement
+counsel without packet             REFUSE: status review needs the counsel packet id
+counsel with packet                ok
+ER informs representatives         ok
+approve                            ok
+dispatch, wrong signature          REFUSE: approval not bound to this record
+dispatch, no equal-terms date      REFUSE: no equal-terms date set for the AWR qualifying week
+dispatch, signed and dated         SENT
+DE inform without s.99 consent     REFUSE: Germany: council consent under s.99 recorded before approval
+DE dispatch past 18 months         REFUSE: assignment would pass the statutory maximum
+
+DE field        positions  491 managers  61 median span    8 narrow 0.000 layers 4
+IN payroll ops  positions  203 managers  23 median span    8 narrow 0.000 layers 4
+UK field        positions  707 managers  87 median span    8 narrow 0.023 layers 4
+UK field without the area layer: managers 70 median span 9.0 layers 3
+Decision-rights check: ["DR-2 Select people for the new roles (draft v0): agent holds 'select'", 'DR-3 Select people for the new roles (draft v0): no representative role recorded']
+Team dependency survey: 148 respondents; team pairs shown 5, hidden 51; teams below 10 respondents ['dispatch-S']
+Metadata input: refused: individual communication fields ['email_to']
+C1 UK remove the area-manager layer in UK field services: 1 trigger(s)
+    [hypothetical] technology schedule: 60 days' notice and the pack (Chapter 32)
+C2 DE merge two dispatch teams with agent-assisted dispatch: 3 trigger(s)
+    [enacted] Betriebsaenderung (BetrVG s.111 nos. 4-5) if substantial disadvantages are possible (R-644)
+    [enacted] co-determination over a technical system suitable for monitoring (s.87(1) no. 6) (R-030)
+    [enacted] each transfer (Versetzung) needs the council's participation (s.99) (R-644)
+C3 IN payroll automation with a new shift pattern: 1 trigger(s)
+    [enacted] 21 days' notice of change to affected workers (IR Code s.40; Third Schedule items 6, 10) (R-647)
+C4 US agent-assisted dispatch for union field staff: 2 trigger(s)
+    [enacted] bargain over effects; decision itself depends on the facts (First National Maintenance) (R-259)
+    [hypothetical] side letter: the local's agreement for any move toward automation (Chapter 32)
+C5 NL Rotterdam dispatch merged into Duesseldorf: 1 trigger(s)
+    [unverified] works council advice right on reorganisation: not read at source for this edition (-)

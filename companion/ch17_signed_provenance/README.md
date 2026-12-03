@@ -1,0 +1,5 @@
+# Signed policy provenance and local release receipt
+
+Run from the companion repository parent: `python -m pytest -q companion/ch17_signed_provenance` or run `python -m pytest -q companion` for the combined suite. Dependencies: pytest, cryptography, scikit-learn (the existing R47/R48 dependencies). No API keys, model calls, real employee data or HRIS required.
+
+The lab signs a complete synthetic manifest with distinct author/reviewer keys, validates it at install and release, serialises release receipt and local revocation in one SQLite database, and invokes the actual prior R47 and R48 functions. Private signing keys are generated only for fixtures. The fixtures do NOT establish independent human review or production identity. The trusted local database, issuer, clock and control-plane methods are assumed; no remote delivery guarantee, external rollback protection, key rotation or cross-language canonicalisation claim. The deliberately failing safety criterion is encoded as a passing negative regression: two signers can still attest a false 999-day entitlement. The historical unsigned R48 test is unchanged.
