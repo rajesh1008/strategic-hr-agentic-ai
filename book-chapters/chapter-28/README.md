@@ -1,7 +1,7 @@
 # Chapter 28: AgentOps, Observability, Incidents and Continuous Monitoring
 
 **Part V: Governance, Operations and Enterprise Implementation**  
-*The Strategic HR and Agentic AI Handbook: Definitive Expanded Edition*  
+*The Strategic HR and Agentic AI Handbook*  
 Authors: **Rajesh Ranjan Mahapatra** and **Abhishek Agrawal**
 
 ## Code & Laboratory Modules for This Chapter

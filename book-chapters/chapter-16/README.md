@@ -1,7 +1,7 @@
 # Chapter 16: Organisation Design, Contingent Work, Global Mobility and Worker Voice
 
 **Part II: Functional HR Mastery**  
-*The Strategic HR and Agentic AI Handbook: Definitive Expanded Edition*  
+*The Strategic HR and Agentic AI Handbook*  
 Authors: **Rajesh Ranjan Mahapatra** and **Abhishek Agrawal**
 
 ## Code & Laboratory Modules for This Chapter

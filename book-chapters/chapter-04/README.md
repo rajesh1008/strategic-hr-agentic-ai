@@ -1,7 +1,7 @@
 # Chapter 4: Discovering, Prioritising and Measuring AI Value
 
 **Part I: Strategic HR and AI Transformation**  
-*The Strategic HR and Agentic AI Handbook: Definitive Expanded Edition*  
+*The Strategic HR and Agentic AI Handbook*  
 Authors: **Rajesh Ranjan Mahapatra** and **Abhishek Agrawal**
 
 ## Code & Laboratory Modules for This Chapter

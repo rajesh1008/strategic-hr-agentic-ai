@@ -1,7 +1,7 @@
 # Chapter 27: Privacy, AI Governance, Employment Law and Bias Audits
 
 **Part V: Governance, Operations and Enterprise Implementation**  
-*The Strategic HR and Agentic AI Handbook: Definitive Expanded Edition*  
+*The Strategic HR and Agentic AI Handbook*  
 Authors: **Rajesh Ranjan Mahapatra** and **Abhishek Agrawal**
 
 ## Code & Laboratory Modules for This Chapter

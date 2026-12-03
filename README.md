@@ -10,10 +10,10 @@ quotes comes from a recorded run in `runs/`. If the book shows it, you can read 
 > Quayfen Outsourcing and every other company, employee, applicant, email address and phone number are
 > invented for the book. No real person's data appears in any fixture or run. Nothing here is legal advice.
 
-## Definitive Expanded Edition (30 Chapters): Chapter-by-Chapter Code Index
+## Complete 30-Chapter Code Index: Chapter-by-Chapter Code Index
 
 Co-authored by **Rajesh Ranjan Mahapatra** and **Abhishek Agrawal**.
-Every chapter of the 30-chapter Definitive Expanded Edition (EPUB, Self-Contained HTML and A5 Visual Edition) has a dedicated folder under [`book-chapters/`](book-chapters/) linking its core modules, CHRO decision cases and expanded synthetic companion laboratories (`companion/`, **44 disjoint test suites / 1,285 verified tests**).
+Every chapter of the 30-chapter handbook (EPUB, Self-Contained HTML and A5 PDF) has a dedicated folder under [`book-chapters/`](book-chapters/) linking its core modules, CHRO decision cases and expanded synthetic companion laboratories (`companion/`, **44 disjoint test suites / 1,285 verified tests**).
 
 Run the complete 44-suite expanded companion verification baseline:
 

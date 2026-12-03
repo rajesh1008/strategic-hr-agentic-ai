@@ -1,7 +1,7 @@
 # Chapter 15: Employee Relations, Investigations, Safety and Responsible Workforce Design
 
 **Part II: Functional HR Mastery**  
-*The Strategic HR and Agentic AI Handbook: Definitive Expanded Edition*  
+*The Strategic HR and Agentic AI Handbook*  
 Authors: **Rajesh Ranjan Mahapatra** and **Abhishek Agrawal**
 
 ## Code & Laboratory Modules for This Chapter

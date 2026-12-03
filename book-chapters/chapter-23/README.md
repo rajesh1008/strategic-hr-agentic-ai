@@ -1,7 +1,7 @@
 # Chapter 23: Identity, Data Boundaries, Build-or-Buy and Enterprise Integration
 
 **Part IV: Enterprise HR Agent Engineering**  
-*The Strategic HR and Agentic AI Handbook: Definitive Expanded Edition*  
+*The Strategic HR and Agentic AI Handbook*  
 Authors: **Rajesh Ranjan Mahapatra** and **Abhishek Agrawal**
 
 ## Code & Laboratory Modules for This Chapter

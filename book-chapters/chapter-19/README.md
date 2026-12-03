@@ -1,7 +1,7 @@
 # Chapter 19: Fairness Testing That Survives Scrutiny
 
 **Part III: Quantitative People Analytics and Evaluation Science**  
-*The Strategic HR and Agentic AI Handbook: Definitive Expanded Edition*  
+*The Strategic HR and Agentic AI Handbook*  
 Authors: **Rajesh Ranjan Mahapatra** and **Abhishek Agrawal**
 
 ## Code & Laboratory Modules for This Chapter
